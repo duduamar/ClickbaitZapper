@@ -75,6 +75,7 @@ async function initializeDefaults(): Promise<void> {
 async function getPublicSettings(): Promise<PublicSettings> {
   const settings = await getSettings();
   return {
+    debugModeEnabled: settings.debugModeEnabled,
     detectionThreshold: settings.detectionThreshold
   };
 }
@@ -82,6 +83,7 @@ async function getPublicSettings(): Promise<PublicSettings> {
 async function broadcastPublicSettings(settings: ExtensionSettings): Promise<void> {
   const message: ExtensionBroadcastMessage = {
     payload: {
+      debugModeEnabled: settings.debugModeEnabled,
       detectionThreshold: settings.detectionThreshold
     },
     type: "settings:publicChanged"

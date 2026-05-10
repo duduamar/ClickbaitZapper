@@ -2,12 +2,14 @@ import { DEFAULT_CLICKBAIT_THRESHOLD, scoreHeadlineForClickbait } from "../share
 import type { ExtensionBroadcastMessage, RuntimeResult } from "../shared/messages";
 import type { PublicSettings } from "../shared/types";
 import { getErrorMessage } from "../shared/utils/errors";
-import { extractFeedCandidate } from "./postExtractor";
+import { inspectFeedCandidate } from "./postExtractor";
+import { removeDebugPanel, upsertDebugPanel } from "./ui/debugPanel";
 import { removeClickbaitCard, upsertClickbaitCard } from "./ui/postCard";
 
 const FEED_POST_SELECTOR = '[role="article"]';
 
 let detectionThreshold = DEFAULT_CLICKBAIT_THRESHOLD;
+let debugModeEnabled = false;
 let scanTimer: number | null = null;
 
 export async function startFeedScanner(): Promise<void> {
@@ -24,9 +26,11 @@ async function loadPublicSettings(): Promise<void> {
     })) as RuntimeResult<PublicSettings>;
 
     if (response?.ok) {
+      debugModeEnabled = response.data.debugModeEnabled;
       detectionThreshold = response.data.detectionThreshold;
     }
   } catch {
+    debugModeEnabled = false;
     detectionThreshold = DEFAULT_CLICKBAIT_THRESHOLD;
   }
 }
@@ -39,6 +43,7 @@ function installSettingsListener() {
       return false;
     }
 
+    debugModeEnabled = broadcast.payload.debugModeEnabled;
     detectionThreshold = broadcast.payload.detectionThreshold;
     scheduleScan();
     return false;
@@ -79,30 +84,32 @@ function scanFeed() {
 }
 
 function processPost(post: HTMLElement, index: number) {
-  const candidate = extractFeedCandidate(post, index);
+  const inspection = inspectFeedCandidate(post, index);
+  const candidate = inspection.candidate;
+  const assessment = candidate
+    ? scoreHeadlineForClickbait(candidate.headline, detectionThreshold)
+    : null;
+  const signature = [
+    candidate?.normalizedUrl ?? "none",
+    detectionThreshold.toFixed(1),
+    assessment?.score.toFixed(1) ?? "na",
+    assessment?.isLikelyClickbait ? "1" : "0"
+  ].join(":");
 
-  if (!candidate) {
-    removeClickbaitCard(post);
-    return;
-  }
+  if (post.dataset.cbzSignature !== signature) {
+    if (!candidate || !assessment?.isLikelyClickbait) {
+      removeClickbaitCard(post);
+    } else {
+      upsertClickbaitCard(post, candidate, assessment);
+    }
 
-  const signature = `${candidate.normalizedUrl}:${detectionThreshold}`;
-
-  if (post.dataset.cbzSignature === signature) {
-    return;
-  }
-
-  const assessment = scoreHeadlineForClickbait(
-    candidate.headline,
-    detectionThreshold
-  );
-
-  if (!assessment.isLikelyClickbait) {
     post.dataset.cbzSignature = signature;
-    removeClickbaitCard(post);
+  }
+
+  if (debugModeEnabled) {
+    upsertDebugPanel(post, inspection, assessment);
     return;
   }
 
-  post.dataset.cbzSignature = signature;
-  upsertClickbaitCard(post, candidate, assessment);
+  removeDebugPanel(post);
 }

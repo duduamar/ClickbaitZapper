@@ -1,5 +1,6 @@
 import type { ClickbaitAssessment, FeedCandidate, RevealResult } from "../../shared/types";
 import { getErrorMessage } from "../../shared/utils/errors";
+import { requestRevealResult } from "../revealRequest";
 
 const CARD_SELECTOR = ".cbz-card";
 const STYLE_ID = "cbz-inline-style";
@@ -193,20 +194,7 @@ async function handleReveal(
     button.disabled = true;
     button.textContent = "Working...";
     message.textContent = "";
-
-    const response = await chrome.runtime.sendMessage({
-      payload: {
-        headline: candidate.headline,
-        url: candidate.url
-      },
-      type: "analysis:reveal"
-    });
-
-    if (!response?.ok) {
-      throw new Error(response?.error || "Unknown analysis failure.");
-    }
-
-    renderSuccess(card, button, message, response.data as RevealResult);
+    renderSuccess(card, button, message, await requestRevealResult(candidate));
   } catch (error) {
     renderFailure(card, button, message, getErrorMessage(error));
   }

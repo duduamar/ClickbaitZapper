@@ -9,6 +9,7 @@ const modelInput = document.querySelector<HTMLInputElement>("#model")!;
 const temperatureInput = document.querySelector<HTMLInputElement>("#temperature")!;
 const maxTokensInput = document.querySelector<HTMLInputElement>("#max-tokens")!;
 const thresholdInput = document.querySelector<HTMLInputElement>("#threshold")!;
+const debugModeInput = document.querySelector<HTMLInputElement>("#debug-mode")!;
 const saveButton = document.querySelector<HTMLButtonElement>("#save-button")!;
 const testButton = document.querySelector<HTMLButtonElement>("#test-button")!;
 const clearCacheButton = document.querySelector<HTMLButtonElement>("#clear-cache-button")!;
@@ -72,6 +73,7 @@ function renderProviderConfig(providerId: ProviderId) {
   temperatureInput.value = providerConfig.temperature.toString();
   maxTokensInput.value = providerConfig.maxTokens.toString();
   thresholdInput.value = settingsState.detectionThreshold.toString();
+  debugModeInput.checked = settingsState.debugModeEnabled;
 }
 
 function persistCurrentProviderConfig() {
@@ -88,6 +90,7 @@ function persistCurrentProviderConfig() {
     temperature: Number(temperatureInput.value)
   };
   settingsState.detectionThreshold = Number(thresholdInput.value);
+  settingsState.debugModeEnabled = debugModeInput.checked;
 }
 
 async function saveSettingsToBackground(): Promise<boolean> {

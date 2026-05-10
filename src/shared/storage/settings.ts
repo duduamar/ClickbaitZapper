@@ -30,6 +30,7 @@ export function buildDefaultSettings(): ExtensionSettings {
   return {
     activeProviderId: "openai-compatible",
     detectionThreshold: DEFAULT_CLICKBAIT_THRESHOLD,
+    debugModeEnabled: false,
     providers
   };
 }
@@ -69,6 +70,7 @@ function normalizeSettings(value: unknown): ExtensionSettings {
       1,
       12
     ),
+    debugModeEnabled: incoming.debugModeEnabled === true,
     providers
   };
 }

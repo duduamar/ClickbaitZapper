@@ -13,6 +13,13 @@
   font-weight: 600;
 }
 
+.field-help {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 .field input,
 .field select {
   width: 100%;
@@ -28,6 +35,25 @@
 .field select:focus {
   outline: 2px solid rgba(14, 138, 104, 0.25);
   outline-offset: 2px;
+}
+
+.checkbox-field {
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 .grid {
@@ -47,6 +73,10 @@
 .hint-title {
   font-weight: 700;
   margin-bottom: 8px;
+}
+
+.hint-title.secondary {
+  margin-top: 14px;
 }
 
 .hint-copy {

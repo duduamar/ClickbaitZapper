@@ -25,11 +25,13 @@ export interface ProviderDefinition {
 export interface ExtensionSettings {
   activeProviderId: ProviderId;
   detectionThreshold: number;
+  debugModeEnabled: boolean;
   providers: Record<ProviderId, ProviderConfig>;
 }
 
 export interface PublicSettings {
   detectionThreshold: number;
+  debugModeEnabled: boolean;
 }
 
 export interface ClickbaitAssessment {

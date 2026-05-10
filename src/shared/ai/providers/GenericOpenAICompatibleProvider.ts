@@ -7,7 +7,7 @@ import type {
   ProviderConfig,
   ProviderDefinition
 } from "../../types";
-import { fetchJson } from "../../utils/fetch";
+import { fetchJson, RequestError } from "../../utils/fetch";
 
 interface OpenAICompatibleResponse {
   choices?: Array<{
@@ -48,26 +48,32 @@ export class GenericOpenAICompatibleProvider extends BaseLLMProvider {
       apiKey: this.definition.requiresApiKey ? config.apiKey : "optional"
     });
     const { systemPrompt, userPrompt } = buildRevealPrompt(input);
-    const response = await fetchJson<OpenAICompatibleResponse>(
-      `${config.baseUrl.replace(/\/$/, "")}/chat/completions`,
-      {
-        body: JSON.stringify({
-          max_tokens: config.maxTokens,
-          messages: [
-            { content: systemPrompt, role: "system" },
-            { content: userPrompt, role: "user" }
-          ],
-          model: config.model,
-          temperature: config.temperature
-        }),
-        headers: buildHeaders(config),
-        method: "POST"
-      },
-      {
-        retries: 2,
-        timeoutMs: config.timeoutMs
-      }
-    );
+    let response: OpenAICompatibleResponse;
+
+    try {
+      response = await fetchJson<OpenAICompatibleResponse>(
+        `${config.baseUrl.replace(/\/$/, "")}/chat/completions`,
+        {
+          body: JSON.stringify({
+            max_tokens: config.maxTokens,
+            messages: [
+              { content: systemPrompt, role: "system" },
+              { content: userPrompt, role: "user" }
+            ],
+            model: config.model,
+            temperature: config.temperature
+          }),
+          headers: buildHeaders(config),
+          method: "POST"
+        },
+        {
+          retries: 2,
+          timeoutMs: config.timeoutMs
+        }
+      );
+    } catch (error) {
+      throw formatOpenAICompatibleError(error, config.baseUrl);
+    }
 
     const summary = response.choices?.[0]?.message?.content?.trim();
 
@@ -86,23 +92,27 @@ export class GenericOpenAICompatibleProvider extends BaseLLMProvider {
       ...config,
       apiKey: this.definition.requiresApiKey ? config.apiKey : "optional"
     });
-    await fetchJson<OpenAICompatibleResponse>(
-      `${config.baseUrl.replace(/\/$/, "")}/chat/completions`,
-      {
-        body: JSON.stringify({
-          max_tokens: 12,
-          messages: [{ content: "Reply with OK.", role: "user" }],
-          model: config.model,
-          temperature: 0
-        }),
-        headers: buildHeaders(config),
-        method: "POST"
-      },
-      {
-        retries: 1,
-        timeoutMs: config.timeoutMs
-      }
-    );
+    try {
+      await fetchJson<OpenAICompatibleResponse>(
+        `${config.baseUrl.replace(/\/$/, "")}/chat/completions`,
+        {
+          body: JSON.stringify({
+            max_tokens: 12,
+            messages: [{ content: "Reply with OK.", role: "user" }],
+            model: config.model,
+            temperature: 0
+          }),
+          headers: buildHeaders(config),
+          method: "POST"
+        },
+        {
+          retries: 1,
+          timeoutMs: config.timeoutMs
+        }
+      );
+    } catch (error) {
+      throw formatOpenAICompatibleError(error, config.baseUrl);
+    }
 
     return {
       message: "Connection succeeded.",
@@ -122,6 +132,44 @@ function buildHeaders(config: ProviderConfig): HeadersInit {
   }
 
   return headers;
+}
+
+const LOCAL_OLLAMA_HOSTS = new Set(["localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]"]);
+
+export function isLikelyLocalOllamaBaseUrl(baseUrl: string): boolean {
+  try {
+    const url = new URL(baseUrl);
+    return (
+      (url.protocol === "http:" || url.protocol === "https:") &&
+      LOCAL_OLLAMA_HOSTS.has(url.hostname) &&
+      (url.port === "" || url.port === "11434")
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function formatOpenAICompatibleError(error: unknown, baseUrl: string): Error {
+  if (
+    error instanceof RequestError &&
+    error.status === 403 &&
+    isLikelyLocalOllamaBaseUrl(baseUrl)
+  ) {
+    return new Error(
+      [
+        "Ollama blocked the extension origin.",
+        "Allow Chrome extensions with OLLAMA_ORIGINS and restart Ollama.",
+        'macOS app: launchctl setenv OLLAMA_ORIGINS "chrome-extension://*"',
+        'Manual server: OLLAMA_ORIGINS="chrome-extension://*" ollama serve'
+      ].join(" ")
+    );
+  }
+
+  if (error instanceof Error) {
+    return error;
+  }
+
+  return new Error("Unexpected provider error.");
 }
 
 export const genericOpenAICompatibleDefinition =
