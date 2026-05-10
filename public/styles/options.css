@@ -1,0 +1,102 @@
+.panel {
+  padding: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.field span {
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.92rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  font: inherit;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid rgba(14, 138, 104, 0.25);
+  outline-offset: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hint-card {
+  align-self: stretch;
+  background: rgba(255, 245, 228, 0.9);
+  border: 1px solid rgba(226, 180, 118, 0.35);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.hint-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hint-copy {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.status[data-variant="error"] {
+  color: #a73e2d;
+}
+
+.status[data-variant="success"] {
+  color: var(--accent-strong);
+}
+
+.tips {
+  margin-top: 20px;
+}
+
+.tips h2 {
+  margin-bottom: 10px;
+}
+
+.tips ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: min(100% - 24px, 880px);
+    margin-top: 24px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,52 @@
+body {
+  min-width: 320px;
+}
+
+.popup-shell {
+  padding: 18px;
+}
+
+.popup-logo {
+  width: 60px;
+  height: 60px;
+  display: block;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  box-shadow: 0 14px 28px rgba(9, 24, 26, 0.18);
+}
+
+.popup-shell h1 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.popup-status {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.popup-meta {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.popup-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--border);
+}
+
+.popup-meta dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.popup-meta dd {
+  margin: 0;
+  text-align: right;
+}

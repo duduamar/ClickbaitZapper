@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clickbait Zapper</title>
+    <link rel="stylesheet" href="./styles/common.css" />
+    <link rel="stylesheet" href="./styles/popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <img class="popup-logo" src="./assets/logo-mark.svg" alt="Clickbait Zapper logo" />
+      <p class="eyebrow">Clickbait Zapper</p>
+      <h1>Facebook feed helper</h1>
+      <p id="popup-status" class="popup-status">Loading configuration...</p>
+      <dl class="popup-meta">
+        <div>
+          <dt>Provider</dt>
+          <dd id="popup-provider">-</dd>
+        </div>
+        <div>
+          <dt>Model</dt>
+          <dd id="popup-model">-</dd>
+        </div>
+      </dl>
+      <button id="open-options" class="button primary">Open settings</button>
+    </main>
+
+    <script type="module" src="./popup/index.js"></script>
+  </body>
+  </html>

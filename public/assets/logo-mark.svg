@@ -1,0 +1,44 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="154" y1="118" x2="890" y2="924" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12212E"/>
+      <stop offset="0.54" stop-color="#103430"/>
+      <stop offset="1" stop-color="#09131B"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(316 226) rotate(48.7623) scale(618.777 583.28)">
+      <stop stop-color="#2EF0C9" stop-opacity="0.28"/>
+      <stop offset="0.42" stop-color="#2EF0C9" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#2EF0C9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bolt" x1="560" y1="228" x2="453" y2="789" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE27A"/>
+      <stop offset="0.48" stop-color="#39F2D8"/>
+      <stop offset="1" stop-color="#0E8A68"/>
+    </linearGradient>
+    <linearGradient id="flare" x1="650" y1="318" x2="748" y2="727" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB56A"/>
+      <stop offset="1" stop-color="#FF7047"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="50" y="50" width="924" height="924" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="26"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0235294 0 0 0 0 0.0784314 0 0 0 0 0.105882 0 0 0 0.28 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+    </filter>
+  </defs>
+  <g filter="url(#soft-shadow)">
+    <rect x="110" y="92" width="804" height="804" rx="184" fill="url(#bg)"/>
+    <rect x="110" y="92" width="804" height="804" rx="184" fill="url(#wash)"/>
+    <path d="M717.951 306.231C649.833 245.305 561.777 212 468.217 212C272.638 212 154 355.543 154 509.604C154 683.934 290.348 813.826 469.424 813.826C561.731 813.826 647.556 779.649 710.478 718.319" stroke="#E9FFF8" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M706.163 714.333C697.159 774.964 648.697 830.501 584.57 860.379" stroke="#E9FFF8" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M654 809L736 780L686 867" fill="url(#flare)"/>
+    <path d="M612.406 221.785C648.866 228.389 679.541 239.623 714.854 258.938" stroke="#FFB56A" stroke-width="26" stroke-linecap="round" opacity="0.94"/>
+    <circle cx="752" cy="290" r="18" fill="#FFB56A"/>
+    <path d="M585.324 242L423.727 546.902H535.676L427.516 786L665.89 444.801H549.334L585.324 242Z" fill="url(#bolt)"/>
+    <path d="M558.629 293L459.188 517.29H549.364L488.406 678L612.994 483.849H527.381L558.629 293Z" fill="white" fill-opacity="0.18"/>
+    <path d="M719 356L734.73 391.27L770 407L734.73 422.73L719 458L703.27 422.73L668 407L703.27 391.27L719 356Z" fill="#F8FEFF" fill-opacity="0.82"/>
+  </g>
+</svg>

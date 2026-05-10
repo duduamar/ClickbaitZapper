@@ -1,0 +1,17 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="760" fill="#F6F0E5"/>
+  <rect x="210" y="70" width="780" height="620" rx="28" fill="#FFFFFF" stroke="#E5D7BF"/>
+  <rect x="260" y="130" width="680" height="54" rx="14" fill="#EEF3FF"/>
+  <rect x="260" y="212" width="460" height="18" rx="9" fill="#D8DDE6"/>
+  <rect x="260" y="244" width="612" height="18" rx="9" fill="#D8DDE6"/>
+  <rect x="260" y="276" width="534" height="18" rx="9" fill="#D8DDE6"/>
+  <rect x="260" y="336" width="680" height="170" rx="22" fill="#F3FBF8" stroke="#CFE8DE"/>
+  <text x="288" y="380" fill="#0B6C52" font-family="Avenir Next, Segoe UI, sans-serif" font-size="24" font-weight="700">This may be clickbait</text>
+  <rect x="760" y="352" width="144" height="38" rx="19" fill="#DDF4EC"/>
+  <text x="790" y="377" fill="#0B6C52" font-family="Avenir Next, Segoe UI, sans-serif" font-size="18" font-weight="700">Score 7.0</text>
+  <text x="288" y="418" fill="#3E6255" font-family="Avenir Next, Segoe UI, sans-serif" font-size="21">Reveal the missing detail without opening the article.</text>
+  <rect x="288" y="446" width="232" height="48" rx="24" fill="#0E8A68"/>
+  <text x="325" y="476" fill="white" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20" font-weight="700">Reveal hidden detail</text>
+  <rect x="260" y="548" width="680" height="76" rx="18" fill="#FFF6F1" stroke="#F0D2C7"/>
+  <text x="288" y="595" fill="#A73E2D" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">Failure state example: Could not analyze article - paywall prevented extraction.</text>
+</svg>

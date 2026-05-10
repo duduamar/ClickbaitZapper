@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clickbait Zapper Settings</title>
+    <link rel="stylesheet" href="./styles/common.css" />
+    <link rel="stylesheet" href="./styles/options.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="brand-lockup">
+          <img class="brand-mark" src="./assets/logo-mark.svg" alt="Clickbait Zapper logo" />
+          <div>
+            <p class="eyebrow">Clickbait Zapper</p>
+            <h1>Provider Settings</h1>
+          </div>
+        </div>
+        <p class="lede">
+          Configure how the extension summarizes linked articles. API keys stay in
+          local Chrome storage and are only used in the background worker.
+        </p>
+      </section>
+
+      <section class="panel">
+        <label class="field">
+          <span>Active provider</span>
+          <select id="provider-select"></select>
+        </label>
+
+        <label class="field">
+          <span>API endpoint URL</span>
+          <input id="base-url" type="url" placeholder="https://api.openai.com/v1" />
+        </label>
+
+        <label class="field">
+          <span>API key</span>
+          <input id="api-key" type="password" autocomplete="off" placeholder="sk-..." />
+        </label>
+
+        <label class="field">
+          <span>Model name</span>
+          <input id="model" type="text" placeholder="gpt-4.1-mini" />
+        </label>
+
+        <div class="grid">
+          <label class="field">
+            <span>Temperature</span>
+            <input id="temperature" type="number" min="0" max="2" step="0.1" />
+          </label>
+
+          <label class="field">
+            <span>Max tokens</span>
+            <input id="max-tokens" type="number" min="64" max="2048" step="1" />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label class="field">
+            <span>Clickbait threshold</span>
+            <input id="threshold" type="number" min="1" max="12" step="0.5" />
+          </label>
+
+          <div class="hint-card">
+            <p class="hint-title">Privacy</p>
+            <p class="hint-copy">
+              Only the extracted article text and the linked headline are sent to the
+              configured AI provider.
+            </p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="save-button" class="button primary">Save settings</button>
+          <button id="test-button" class="button secondary">Test connection</button>
+          <button id="clear-cache-button" class="button subtle">Clear cache</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel tips">
+        <h2>Common endpoint examples</h2>
+        <ul>
+          <li>OpenAI: <code>https://api.openai.com/v1</code></li>
+          <li>OpenRouter: <code>https://openrouter.ai/api/v1</code></li>
+          <li>Groq: <code>https://api.groq.com/openai/v1</code></li>
+          <li>LM Studio: <code>http://localhost:1234/v1</code></li>
+          <li>Ollama OpenAI bridge: <code>http://localhost:11434/v1</code></li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="./options/index.js"></script>
+  </body>
+  </html>

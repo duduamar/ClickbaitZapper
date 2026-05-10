@@ -1,0 +1,22 @@
+<svg width="1200" height="820" viewBox="0 0 1200 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="820" fill="#F4EFE6"/>
+  <rect x="150" y="70" width="900" height="680" rx="30" fill="#FFFCF7" stroke="#E6D8C2"/>
+  <text x="220" y="150" fill="#0B6C52" font-family="Avenir Next, Segoe UI, sans-serif" font-size="22" font-weight="700">CLICKBAIT ZAPPER</text>
+  <text x="220" y="205" fill="#1F1812" font-family="Avenir Next, Segoe UI, sans-serif" font-size="40" font-weight="700">Provider Settings</text>
+  <rect x="220" y="252" width="460" height="64" rx="16" fill="white" stroke="#DBCAB0"/>
+  <rect x="220" y="344" width="760" height="64" rx="16" fill="white" stroke="#DBCAB0"/>
+  <rect x="220" y="436" width="760" height="64" rx="16" fill="white" stroke="#DBCAB0"/>
+  <rect x="220" y="528" width="366" height="64" rx="16" fill="white" stroke="#DBCAB0"/>
+  <rect x="614" y="528" width="366" height="64" rx="16" fill="white" stroke="#DBCAB0"/>
+  <rect x="220" y="628" width="208" height="54" rx="27" fill="#0E8A68"/>
+  <rect x="448" y="628" width="220" height="54" rx="27" fill="#DDF4EC"/>
+  <rect x="688" y="628" width="192" height="54" rx="27" fill="#FFFFFF" stroke="#DBCAB0"/>
+  <text x="245" y="292" fill="#66584B" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">Active provider</text>
+  <text x="245" y="384" fill="#66584B" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">API endpoint URL</text>
+  <text x="245" y="476" fill="#66584B" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">API key</text>
+  <text x="245" y="568" fill="#66584B" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">Temperature</text>
+  <text x="639" y="568" fill="#66584B" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">Max tokens</text>
+  <text x="271" y="662" fill="white" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20" font-weight="700">Save settings</text>
+  <text x="500" y="662" fill="#0B6C52" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20" font-weight="700">Test connection</text>
+  <text x="726" y="662" fill="#66584B" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20" font-weight="700">Clear cache</text>
+</svg>
